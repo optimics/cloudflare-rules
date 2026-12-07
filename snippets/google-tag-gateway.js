@@ -23,11 +23,11 @@ export default {
 
     const headers = new Headers(request.headers);
     headers.delete('Host');
-    headers.delete('Cookie'); // the site's cookies are not sent to Google
     headers.set('X-Forwarded-Host', url.hostname);
     headers.set('X-Forwarded-For', request.headers.get('CF-Connecting-IP'));
-    // Visitor country, needed by Google's geo check (?validate_geo=healthy)
+    // Visitor country and region, required by the gateway (?validate_geo=healthy)
     if (request.cf && request.cf.country) headers.set('X-Forwarded-Country', request.cf.country);
+    if (request.cf && request.cf.regionCode) headers.set('X-Forwarded-Region', request.cf.regionCode);
 
     const hasBody = !(request.method === 'GET' || request.method === 'HEAD');
     const init = { method: request.method, headers, redirect: 'manual' };
