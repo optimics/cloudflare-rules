@@ -7,7 +7,7 @@ Two Cloudflare Snippets that serve Google tags and collect tracking data on the 
 | `/scripts/…` | Google tag gateway, `gtm-<container>.fps.goog` | [`snippets/google-tag-gateway.js`](snippets/google-tag-gateway.js) |
 | `/metrics/…` | Server-side Tag Manager at `events.<domain>` | [`snippets/metrics-proxy.js`](snippets/metrics-proxy.js) |
 
-The examples use `www.example.com`. Replace the domains and container IDs with your own.
+The examples use `www.example.com` and the paths `/scripts` and `/metrics`. Replace the domains and container IDs with your own. Google's setup guide suggests short random paths (for example `/k7q2`): they are less likely to clash with existing pages and harder for blockers to target. Change the path in the rules, the website snippet and the server container URL together.
 
 ## Cloudflare (each zone)
 
