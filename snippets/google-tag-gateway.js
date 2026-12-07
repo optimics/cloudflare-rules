@@ -1,7 +1,7 @@
 // Cloudflare Snippet: google-tag-gateway
-// Serves Google tags from www.example.com/scripts/... through the Google tag
+// Serves Google tags from www.example.com/g7tz/... through the Google tag
 // gateway endpoint of the site's web container (manual gateway setup).
-// Rule: rules/scripts.txt
+// Rule: rules/g7tz.txt
 //
 // The gateway host is the web container ID in lower case:
 // GTM-XXXXXXX -> gtm-xxxxxxx.fps.goog
